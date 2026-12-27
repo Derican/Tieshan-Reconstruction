@@ -1,6 +1,8 @@
 # 铁山附外数字复原计划
 ### Tieshan Reconstruction
 
+**[进入三维校园，录屏讲解](https://derican.github.io/Tieshan-Reconstruction/)**　·　[看 12 张渲染图](https://derican.github.io/Tieshan-Reconstruction/Gallery.html)　·　[查看公开反馈](https://github.com/Derican/Tieshan-Reconstruction/issues)
+
 想把不同届校友记忆里的铁山附外一点点还原出来。现在能看的是西区 v2，包含二教、连廊、小广场和舞台广场。版本号代表建模进度。各届的回忆都欢迎，当前模型综合了不同时间的资料，尚未按年代拆分。
 
 ## 最方便的反馈方式是录一段讲解
@@ -30,9 +32,5 @@
 在「复核录屏轨迹」中打开与视频同名的 JSON。按视频时间拖动滑块，或点击问题编号回到相应视角。机位名称只表示从哪一站出发，移动后请以实际指向为准。命中模型时，轨迹里还会记下三维坐标。若只收到系统录屏，按指针、口述和时间分段即可。
 
 维护时按地点、时间段和证据来源整理反馈，遇到不同年代的说法先分开记录。记录模型版本和视频时间，修正后贴场景对照图。轨迹仅用于对应的模型版本。
-
-## 发布
-
-建议使用独立仓库 `Tieshan-Reconstruction`，仓库顶层只放本包的 README.md 和 docs。确认可公开模型与图集后，在 Settings → Pages 选择 Deploy from a branch → main → /docs，启用 Issues。标准项目网址会自动关联 Issues，离线版可复制文字补充。
 
 地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) · [Three.js 许可](docs/THREE-LICENSE.txt)
