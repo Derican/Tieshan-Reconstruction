@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铁山附外数字复原计划 · 西区同机位对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#1c3935;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(94vw,1240px);margin:3vh auto}header,nav,footer{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between}h1{font-size:clamp(23px,3vw,36px);margin:4px 0}small{letter-spacing:.12em;color:#466e64}
+a,button{color:#1d514a;text-underline-offset:4px}button{border:1px solid #b7c8bb;background:#fffdf6;font:inherit;padding:6px 13px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],#go{color:#fffefa;background:#175549;border-color:#175549}#go{padding:8px 14px;border-radius:6px;text-decoration:none}
+nav{margin:16px auto}figure{margin:0;position:relative;aspect-ratio:16/9;background:#dae4dd;border-radius:9px;overflow:hidden;--cut:36%}
+img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure span{position:absolute;top:12px;padding:4px 10px;background:#102d35d9;color:white;border-radius:5px;font-size:14px}
+#bar{position:absolute;left:var(--cut);height:100%;border-left:2px solid white;filter:drop-shadow(0 0 3px #14322e)}
+#bar:after{content:'◀　▶';white-space:nowrap;border:2px solid white;background:#174941;color:white;font-size:13px;position:absolute;top:50%;transform:translate(-50%,-50%);padding:9px 8px;border-radius:30px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid #df8636}p{margin:9px 0}#info{max-width:850px}footer{padding-top:8px;color:#526b64;font-size:14px}
+</style>
+<main><header><div><small>Tieshan Reconstruction　 /　 西区 v3</small><h1>绿园与舞台广场</h1></div><a id="go" href="index.html#13">到这里走走 ↗</a></header>
+<nav></nav>
+<figure><img id="cur" alt="本轮复原"><img id="old" alt="原版"><span style="left:12px">v2　改前</span><span style="right:12px">v3　改后</span><div id="bar"></div><input aria-label="调整改前画面比例" type="range" min="0" max="100" value="36"></figure>
+<footer><div>左右拖动分界线，或用方向键微调</div><div><a id="before">改前原图</a>　<a id="after">改后原图</a>　<a href="Gallery.html">全部 20 站</a></div></footer>
+<p id="info" aria-live="polite"></p><small id="ref"></small></main>
+<script>
+const pages=[
+[13,'绿园外廊','沿着红砖框看楼板两侧的开口。中段服务间按背后凸出轮廓试排，门和高窗尚未核实。','录屏 03:07–04:01　·　航拍 08:32–08:42'],
+[15,'园路入口','从园路向上看低墙、黑扶手与朝操场方向的通透开间。一级级踏步的具体位置是估计。','录屏 03:07–04:01　·　M0469 / P0186 / M0872'],
+[20,'舞台广场','左翼灰墙和竖排设备槽，右翼白框和双砖肋。左右两侧靠台口的地方都有后退的廊道。','录屏 04:02–04:15　·　M0871 00:17'],
+[16,'办公楼翼','对着广场的长墙换成分组小窗，设备集中在红砖竖肋之间。绿篱沿墙脚收窄。','航拍 06:37–06:39'],
+[17,'二教窗列','保留实拍中成片的窗，增加空调搁板、成对的竖肋及侧廊，桥头仍然通行。','航拍 06:15 / 06:52'],
+[19,'办公楼端墙','朝街的一整面红砖墙和中英文楼名。窗的突出部分转向广场一侧。','航拍 06:52']]
+const get=id=>document.getElementById(id),slider=document.querySelector('input')
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--cut',slider.value+'%')
+function show(i){
+ const [no,title,info,ref]=pages[i]
+ get('cur').src=get('after').href='view'+no+'.png'
+ get('old').src=get('before').href='before'+no+'.png'
+ get('go').href='index.html#'+no
+ get('info').textContent=info;get('ref').textContent=ref
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+pages.forEach(([no,title],i)=>{const b=document.createElement('button');b.textContent=no+'　'+title;b.onclick=()=>show(i);document.querySelector('nav').append(b)})
+show(0)
+</script></html>
