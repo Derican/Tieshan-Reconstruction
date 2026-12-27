@@ -1,0 +1,9 @@
+# Only the generated viewer and render gallery belong in this repository.
+*
+!/.gitignore
+!/README.md
+!/docs/
+!/docs/index.html
+!/docs/Gallery.html
+!/docs/THREE-LICENSE.txt
+!/docs/view[0-9][0-9].png
